@@ -84,3 +84,9 @@ The printer's app was Bluetooth-only and macOS-only. Rather than writing (and ma
 ## Credit
 
 Protocol reverse-engineering credit: [acoster/print_tool](https://github.com/acoster/print_tool). This project is an independent, unofficial port and is not affiliated with HP, We R Memory Keepers, or the original repo's author.
+
+## License
+
+The original PrintMaker Web contributions are covered by the [MIT License](LICENSE).
+The Bluetooth protocol client (`js/hplpp-client.js`) is excluded from that
+grant while its upstream redistribution terms are being clarified.
