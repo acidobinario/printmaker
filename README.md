@@ -50,6 +50,12 @@ Find your LAN IP with `ipconfig` (look for the IPv4 address on your Wi-Fi/Ethern
 
 Push this repo to GitHub and enable Pages under **Settings → Pages → Build and deployment → Source: GitHub Actions** — `.github/workflows/deploy-pages.yml` can be run manually from **Actions → Deploy static content to Pages → Run workflow** when you want to publish the site. Once deployed, both your PC and phone just open the same `https://<you>.github.io/<repo>/` URL — no local server, no self-signed cert warning, no firewall considerations.
 
+## Continuous integration
+
+GitHub Actions checks JavaScript and shell syntax, validates the PWA assets, and scans Git history for credentials on pull requests and pushes to `main`. Dependabot proposes weekly updates for pinned actions. To run the asset check locally, use `python3 scripts/check-site.py`.
+
+Pages deployment is manual and runs the same checks before packaging the files listed in the service worker's app shell. It uses GitHub's built-in deployment permissions and requires no repository secrets.
+
 ## Using it
 
 Use **Dark mode** in the app header to switch themes. Your browser remembers your choice.
