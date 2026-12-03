@@ -1,0 +1,22 @@
+# Claude Code local/session settings (per-machine, never shared)
+.claude/settings.local.json
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Anything that might carry local secrets, if ever added
+.env
+.env.*
+*.pem
+*.key
+
+# Machine-local agent settings and credentials
+.agents/
+.aws/
+.claude/
+.codex/

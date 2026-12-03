@@ -1,0 +1,24 @@
+{
+  "name": "PrintMaker Web",
+  "short_name": "PrintMaker",
+  "description": "Unofficial web client for the PrintMaker BLE handheld printer.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12141d",
+  "theme_color": "#12141d",
+  "icons": [
+    {
+      "src": "icons/printmaker-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/printmaker-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

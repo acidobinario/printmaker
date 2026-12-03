@@ -1,0 +1,13 @@
+services:
+  printmaker-web:
+    build: .
+    container_name: printmaker-web
+    ports:
+      - "8080:80"
+      - "8443:443"
+    environment:
+      # Comma-separated hostnames/IPs to bake into the self-signed TLS cert.
+      # Set this to whatever address your phone will actually type in the
+      # browser, e.g.: SAN_LIST=192.168.1.42 docker compose up -d
+      - SAN_LIST=${SAN_LIST:-localhost}
+    restart: unless-stopped
