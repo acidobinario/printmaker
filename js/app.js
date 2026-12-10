@@ -442,6 +442,9 @@ const textInput = el("textInput");
 const fontSizeInput = el("fontSizeInput");
 const textAlignInput = el("textAlignInput");
 const boldInput = el("boldInput");
+const fontFamilyInput = el("fontFamilyInput");
+const textColorInput = el("textColorInput");
+const bgColorInput = el("bgColorInput");
 const textCanvas = el("textCanvas");
 
 const textState = createTransformState();
@@ -454,10 +457,11 @@ function buildTextSource() {
   const fontSize = Number(fontSizeInput.value);
   const align = textAlignInput.value;
   const bold = boldInput.checked;
+  const font = `${bold ? "bold " : ""}${fontSize}px ${fontFamilyInput.value}`;
 
   const measureCanvas = document.createElement("canvas");
   const mctx = measureCanvas.getContext("2d");
-  mctx.font = `${bold ? "bold " : ""}${fontSize}px sans-serif`;
+  mctx.font = font;
   const textWidth = mctx.measureText(text || " ").width;
   const padding = fontSize * 0.6;
   const naturalW = Math.max(1, Math.round(textWidth + padding * 2));
@@ -467,10 +471,10 @@ function buildTextSource() {
   source.width = naturalW;
   source.height = naturalH;
   const ctx = source.getContext("2d");
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = bgColorInput.value;
   ctx.fillRect(0, 0, naturalW, naturalH);
-  ctx.fillStyle = "#000";
-  ctx.font = `${bold ? "bold " : ""}${fontSize}px sans-serif`;
+  ctx.fillStyle = textColorInput.value;
+  ctx.font = font;
   ctx.textBaseline = "middle";
   ctx.textAlign = align === "center" ? "center" : "left";
   const x = align === "center" ? naturalW / 2 : padding;
@@ -493,7 +497,7 @@ function scheduleTextRender() {
   textRenderTimer = setTimeout(rebuildTextSourceAndRender, 120);
 }
 
-[textInput, fontSizeInput, textAlignInput, boldInput].forEach((input) => {
+[textInput, fontSizeInput, textAlignInput, boldInput, fontFamilyInput, textColorInput, bgColorInput].forEach((input) => {
   input.addEventListener("input", scheduleTextRender);
 });
 
