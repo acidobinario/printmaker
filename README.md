@@ -54,7 +54,7 @@ Push this repo to GitHub and enable Pages under **Settings → Pages → Build a
 
 GitHub Actions checks JavaScript and shell syntax, validates the PWA assets, and scans Git history for credentials on pull requests and pushes to `main`. Dependabot proposes weekly updates for pinned actions. To run the asset check locally, use `python3 scripts/check-site.py`.
 
-Pages deployment is manual and runs the same checks before packaging the files listed in the service worker's app shell. It uses GitHub's built-in deployment permissions and requires no repository secrets.
+Pages deployment is manual and runs the same checks before packaging the files listed in the service worker's app shell, including the license and attribution notices. It uses GitHub's built-in deployment permissions and requires no repository secrets.
 
 ## Using it
 
@@ -88,5 +88,15 @@ Protocol reverse-engineering credit: [acoster/print_tool](https://github.com/aco
 ## License
 
 The original PrintMaker Web contributions are covered by the [MIT License](LICENSE).
-The Bluetooth protocol client (`js/hplpp-client.js`) is excluded from that
-grant while its upstream redistribution terms are being clarified.
+The adapted Bluetooth protocol client (`js/hplpp-client.js`) is excluded from the
+MIT grant and distributed under the [Apache License 2.0](licenses/print_tool/LICENSE).
+It is a modified JavaScript/Web Bluetooth port of Alex Coster's
+[`print_image.py`](https://github.com/acoster/print_tool/blob/91f3860c86910475b47af1f901e7a047a3582c9a/print_image.py)
+from `acoster/print_tool` (upstream licensing commit
+[`91f3860`](https://github.com/acoster/print_tool/commit/91f3860c86910475b47af1f901e7a047a3582c9a),
+December 18, 2026). See the original [NOTICE](licenses/print_tool/NOTICE)
+for attribution. Both licenses and the upstream NOTICE are included in the
+GitHub Pages and Docker distributions and linked from the app footer.
+
+These grants do not extend to third-party software, trademarks or other
+rights not granted by the respective licensors.

@@ -13,6 +13,11 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = Path("index.html")
 WORKER = Path("sw.js")
+LICENSE_FILES = {
+    Path("LICENSE"),
+    Path("licenses/print_tool/LICENSE"),
+    Path("licenses/print_tool/NOTICE"),
+}
 
 
 class PageAssets(HTMLParser):
@@ -53,7 +58,7 @@ def site_files():
         raise ValueError("Service worker has no APP_SHELL list")
     cached = {Path(url) for url in json.loads(re.sub(r",\s*\]", "]", shell[1])) if url != "./"}
 
-    required = page.paths | {ENTRY}
+    required = page.paths | {ENTRY} | LICENSE_FILES
     for icon in manifest["icons"]:
         icon_path = page.manifest.parent / icon["src"]
         required.add(icon_path)

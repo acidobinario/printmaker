@@ -1,3 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// Upstream print_tool: Copyright 2026 Alex Coster.
+// Adapted to JavaScript and Web Bluetooth by acidobinario, with browser-specific
+// notification handling, response promises, MTU limits and logging.
+// License and attribution: ../licenses/print_tool/LICENSE and NOTICE.
+// Upstream licensed source: https://github.com/acoster/print_tool/blob/91f3860c86910475b47af1f901e7a047a3582c9a/print_image.py
+//
 // HPLPP (HP Lightweight Print Protocol) client for the PrintMaker BLE printer.
 //
 // This is a browser/Web Bluetooth port of the reverse-engineered protocol from

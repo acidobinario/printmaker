@@ -1,4 +1,4 @@
-const CACHE_NAME = "printmaker-web-v11";
+const CACHE_NAME = "printmaker-web-v12";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,9 @@ const APP_SHELL = [
   "./js/app.js",
   "./js/studio.js",
   "./js/hplpp-client.js",
+  "./LICENSE",
+  "./licenses/print_tool/LICENSE",
+  "./licenses/print_tool/NOTICE",
   "./manifest.webmanifest",
   "./icons/printmaker-32.png",
   "./icons/printmaker-192.png",
